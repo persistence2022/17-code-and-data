@@ -90,3 +90,29 @@ Run `python ../Additional_Analyses/gauge_sensitivity.py` to read the oriented mo
 ## Figure 5
 
 At the MATLAB prompt in `Computation`, use `addpath('../Additional_Analyses')` and `Figure_05(fileparts(pwd),pwd)`. The function reads `Coupling/cases.csv`, `Coupling/sand_extension.csv`, `../Additional_Analyses/factorial.csv` and `../Additional_Analyses/threshold.csv`. The two threshold panels select seven load fractions from 0.484 through 0.490, the quadrature peak, 40 elements, ten levels and tolerance 10⁻⁷. The output formats are FIG, PDF, EMF and SVG. The command `python reproduce.py figures` places these files in `Figures/figures/main/sand_coupling`.
+
+## Paired shifts and transition intervals
+
+`paired_shifts.py` averages 24 orders for each grouping in the threshold, diameter and interpolated series. In `rank_detail.csv` the fields `R00`, `R10`, `R01` and `R11` contain dimensionless estimates −Rᵢⱼ/d_A. The field `four` uses the average of the first and last estimates. The signed quantities with suffix `_Nm` are in N m. Both absolute percentages use the sum of absolute A allocations. The four additional responses also give s_B = s_A + (ε₁ + ε₂ − ε₁₃ − ε₁₄)/6. The difference from the directly computed sum is `sB_error_Nm`. In `mesh_ranking.csv` the full ratios at 80 and 160 elements are paired at identical loads and peak definitions. The column `delta_four` gives the absolute four-state error at 80 elements.
+
+`strategy.csv` uses a separate maximum absolute ratio error over the 172 initial outputs for each method. For N groups, c initial mixed states and K groups triggering completion, `extra` = cN + (8 − c)K and `total` = 16N + `extra`. The full calculation costs 24N histories. The targeted set uses the ten-level sweeps. The special set uses the interpolated load. Triggers are shared between peak definitions within each group.
+
+`brackets.csv` lists adjacent load fractions at the first transition from Ψ ≤ 1 to Ψ > 1. The linear estimate interpolates Ψ between those values. `paired_curves.csv` compares diameter reduction with enlargement (`minus`) or relative density 0.80 with 0.60 (`dense`) at the same geometry, load fraction, peak definition and remaining factor. Each difference takes `curve_1` minus `curve_0`. The gap and shift differences are in percentage points. Selecting `gauss` and load fractions from 0.50 to 0.75 inclusive gives 44 comparisons per contrast across the transition region.
+
+## Partial updates and peak resolution
+
+`partial_response.py` compares the frozen, leading-channel, joint, T1, FRC1 and FRC2 responses on the same 54 paths and 45 in-range paths. In `update_methods.csv` the inclusive error thresholds are 1% for displacement and 0.1% for the sampled peak. In `fixed_updates.csv` the five-bit masks 0, 18, 17 and 19 represent frozen, A moment, B force and joint updates against mask 31. `smaller_than_joint` counts strictly smaller errors. In `mesh_update.csv` the four-bit masks 3 and 15 are compared on each mesh with a tolerance of 10⁻⁷. Membership of the two path sets is fixed from `local_updates.csv`.
+
+From `Computation` run `python reproduce.py resolution` for S1_G1_H3_D1. The MATLAB function `peak_resolution.m` solves masks 3 and 15 with 40 load levels including zero. It attempts 40, 60, 80, 120, 160, 240 and 320 elements at both 10⁻⁹ and 10⁻⁷. A failed Newton line search ends the current pair. Only complete pairs enter the peak comparison. At 10⁻⁹ both masks converge for 40 and 60 elements. At 10⁻⁷ both converge through 240 elements. The two overlapping meshes isolate the effect of tolerance. The mesh comparison uses the common 10⁻⁷ tolerance. `peak_resolution.csv` gives the responses, peak locations, maximum relative residual over load levels and final equilibrium imbalances. The response range flag tests |v|/D ≤ 0.10 at the last load for each mask. `mesh_probe.csv` gives same-mesh percentage errors for both peak definitions.
+
+## MIDAS displacements, rotations and crossing loads
+
+`screening_response.py` writes `physical.csv`. The field `paired` counts targets with both an observation and a prediction from the specified model. Each normalised root mean square error uses the largest absolute observation of that quantity among the nine targets and is expressed as a percentage. `max_LVDT_updated_pct` gives the larger of the two updated-model sensor errors for the test on both rows.
+
+The observed section angle is H/(0.50 GA) minus the recorded rotation in radians, with G = E/[2(1 + 0.30)] and A the steel area. The input field `GA_N` includes the factor 0.50. The first upward crossing of unity by max(|v|/0.2 m, |θ|/0.5°) is interpolated linearly between adjacent records in the initial loading segment for observations and between adjacent targets for predictions. Both loads are divided by the observed initial peak force. The bias is 100 times the predicted-to-observed crossing load ratio minus 100. A blank crossing indicates an unavailable prediction or no crossing within the predicted targets.
+
+## Figure S24
+
+From `Computation`, enter `addpath('../Additional_Analyses')` and `Figure_S24(fileparts(pwd),pwd)` at the MATLAB prompt to write FIG, PDF, EMF and SVG files to the current directory. The full command `python reproduce.py figures` writes these files to `Figures/figures/supplementary/rank_transition`.
+
+All panels show the full shift ratio for the quadrature peak. Panels (a) and (b) use the 168 rows of `diameter_ranking.csv` with 40 elements, 40 load levels and a tolerance of 10⁻⁸. Panels (c) and (d) use the 54 rows of `threshold.csv` for S2_G3_H2_D1 and S3_G2_H2_D1 at 40, 80 and 160 elements with ten load levels and a tolerance of 10⁻⁷. Their load fractions are 0.480, 0.484 through 0.490 in steps of 0.001 and 0.495.

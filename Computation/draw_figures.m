@@ -10,6 +10,9 @@ cleanup=onCleanup(@()rmappdata(groot,'ResearchFigureOutput'));
 dir5=fullfile(destination,'figures','main','sand_coupling');
 if ~isfolder(dir5),mkdir(dir5);end
 Figure_05(fileparts(base),dir5);
+dirS24=fullfile(destination,'figures','supplementary','rank_transition');
+if ~isfolder(dirS24),mkdir(dirS24);end
+Figure_S24(fileparts(base),dirS24);
 plot_core(base);
 plot_mechanism_extensions(base);
 plot_external_evidence(base);

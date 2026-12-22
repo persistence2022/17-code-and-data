@@ -34,3 +34,4 @@ Figure S20,transfer_challenges,supplementary,figures/supplementary/transfer_chal
 Figure S21,query_cost,supplementary,figures/supplementary/query_cost/query_cost.fig,data/figures/query_cost,h3/code/plot_h3.m,
 Figure S22,coverage_mesh,supplementary,figures/supplementary/coverage_mesh/coverage_mesh.fig,data/figures/coverage_mesh,h3/code/plot_h3.m,
 Figure S23,physical_tradeoffs,supplementary,figures/supplementary/physical_tradeoffs/physical_tradeoffs.fig,data/figures/physical_tradeoffs,h3/code/plot_h3_physical.m,
+Figure S24,rank_transition,supplementary,figures/supplementary/rank_transition/Figure_S24.fig,../Additional_Analyses,../Additional_Analyses/Figure_S24.m,../Additional_Analyses/diameter_ranking.csv|../Additional_Analyses/threshold.csv

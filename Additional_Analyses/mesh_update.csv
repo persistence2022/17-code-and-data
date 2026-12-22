@@ -1,0 +1,13 @@
+elements,peak,subset,n,max_pct,path_max,pass_0p1pct
+40,max_moment_Nm,all,54,0.09794598204582172,S1_G1_H3_D1,54
+40,max_moment_Nm,in_range,45,0.07787734391804246,S2_G1_H2_D4,45
+40,endpoint_moment_Nm,all,54,0.10033134846154645,S1_G1_H3_D1,53
+40,endpoint_moment_Nm,in_range,45,0.07969673414930378,S2_G1_H2_D4,45
+80,max_moment_Nm,all,54,0.09793097552548424,S1_G1_H3_D1,54
+80,max_moment_Nm,in_range,45,0.07783443380514621,S2_G1_H2_D4,45
+80,endpoint_moment_Nm,all,54,0.09891273946078805,S1_G1_H3_D1,54
+80,endpoint_moment_Nm,in_range,45,0.07864479427871496,S2_G1_H2_D4,45
+160,max_moment_Nm,all,54,0.09283939234261407,S1_G1_H3_D1,54
+160,max_moment_Nm,in_range,45,0.07344451224311488,S2_G1_H2_D4,45
+160,endpoint_moment_Nm,all,54,0.09243357869725966,S1_G1_H3_D1,54
+160,endpoint_moment_Nm,in_range,45,0.07304961516803044,S2_G1_H2_D4,45

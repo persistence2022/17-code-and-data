@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('action', choices=['prepare', 'summaries', 'model', 'physical',
                                           'screening', 'mesh', 'extension', 'additional',
-                                          'full', 'figures'])
+                                          'resolution', 'full', 'figures'])
     parser.add_argument('--matlab', default='matlab')
     parser.add_argument('--workers', type=int, default=2, choices=range(1, 5))
     options = parser.parse_args()
@@ -34,6 +34,10 @@ def main():
     for stage in ('physical', 'screening', 'mesh'):
         if action in (stage, 'full'):
             matlab(f"run_project('{stage}')")
+    if action in ('resolution', 'mesh', 'full'):
+        matlab("addpath('../Additional_Analyses'); peak_resolution")
+    if action == 'resolution':
+        script(EXTRA / 'partial_response.py')
     if action in ('summaries', 'full'):
         matlab("run_project('summaries')")
         script('code/summarize_core.py')
@@ -52,7 +56,8 @@ def main():
     if action in ('additional', 'summaries', 'extension', 'full'):
         for program in ('coupling_bounds.py', 'coupling_shift.py', 'peak_bounds.py',
                         'ranking.py', 'local_updates.py', 'series_comparison.py',
-                        'gauge_sensitivity.py', 'interpolated.py', 'decision_policy.py'):
+                        'gauge_sensitivity.py', 'interpolated.py', 'decision_policy.py',
+                        'paired_shifts.py', 'partial_response.py', 'screening_response.py'):
             script(EXTRA / program)
     if action == 'figures':
         matlab('draw_figures')
