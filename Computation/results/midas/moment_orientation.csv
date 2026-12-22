@@ -1,0 +1,13 @@
+test_id,above_ground_gauges,full_source_time_rows,source_rows_for_sign,scalar_moment_orientation_factor,observed_vs_static_origin_slope,signed_correlation,raw_signed_static_NRMSE_pct,oriented_static_NRMSE_pct,basis
+M10,1,988,983,1,0.96232267083385026,0.99998820050120918,1.9290720265755215,1.9290720265755215,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M11,2,247,241,-1,-1.0384977706243277,-0.99794881614010189,138.63222802811552,3.1709557768277974,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M12,1,245,241,1,1.0236468054078964,0.99937327118620412,1.9674457332048521,1.9674457332048521,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M1,2,129,127,1,1.0330914963125799,0.99987149407143527,2.343189390872066,2.343189390872066,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M2,1,141,132,1,0.96785981129806076,0.99977175058396595,2.2909134656380625,2.2909134656380625,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M3,3,160,157,1,0.99991495460682001,0.99991783905023812,0.28631964221292594,0.28631964221292594,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M4,3,166,161,1,0.9935828062127916,0.99997425645722149,0.4651405345516611,0.4651405345516611,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M5,2,392,389,1,1.0074177529380668,0.99947415857890121,0.93841964681025025,0.93841964681025025,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M6,2,348,344,1,1.0029657166677399,0.99986790569496775,0.49562186228468869,0.49562186228468869,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M7,2,167,159,1,0.980100531057012,0.99902933063431665,1.687244069278137,1.687244069278137,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M8,2,133,123,1,0.99982510728975715,0.99890049398779157,1.2691981877037599,1.2691981877037599,Single sign from above-ground H times lever arm. No soil-model prediction used.
+M9,1,364,358,1,0.99752988041378776,0.99998702125694383,0.26353536148995643,0.26353536148995643,Single sign from above-ground H times lever arm. No soil-model prediction used.

@@ -1,0 +1,7 @@
+criterion,model,paired_count,false_accept,false_reject,observed_pass,observed_reject
+displacement,M0,45,8,1,33,12
+displacement,M1,45,5,0,33,12
+rotation,M0,45,12,1,18,27
+rotation,M1,45,1,2,18,27
+joint,M0,45,12,1,18,27
+joint,M1,45,1,2,18,27

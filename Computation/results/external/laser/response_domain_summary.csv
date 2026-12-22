@@ -1,0 +1,15 @@
+test_id,role,domain,planned_points,valid_in_subset,RMSE_m,scaled_RMSE
+T7,development_fit,all,9,9,0.012152393555332434,0.05641640053847205
+T7,development_fit,within_response_domain,9,9,0.012152393555332434,0.05641640053847205
+T5,development_diagnostic,all,9,9,0.037415207476621,0.041999168016515744
+T5,development_diagnostic,within_response_domain,9,7,0.03820651731392509,0.0718418855656029
+T1,source_quality_diagnostic,all,9,9,0.305993676637535,0.48345857891290445
+T1,source_quality_diagnostic,within_response_domain,9,9,0.305993676637535,0.48345857891290445
+T4,heldout_exploratory,all,9,9,0.212310132874936,0.3294427156254928
+T4,heldout_exploratory,within_response_domain,9,7,0.14199635362468113,0.413977401501173
+T2,heldout_exploratory,all,9,0,nan,nan
+T2,heldout_exploratory,within_response_domain,9,0,nan,nan
+T3,heldout_exploratory,all,9,0,nan,nan
+T3,heldout_exploratory,within_response_domain,9,0,nan,nan
+T6,heldout_exploratory,all,9,9,0.053803582453130945,0.07165951687459152
+T6,heldout_exploratory,within_response_domain,9,7,0.033384312615605066,0.06954677086113514

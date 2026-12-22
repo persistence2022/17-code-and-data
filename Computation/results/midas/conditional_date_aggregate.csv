@@ -1,0 +1,5 @@
+output,date_clusters,planned_tests,paired_computable_tests,conditional_equal_date_M0_NRMSE_pct,conditional_equal_date_M1_NRMSE_pct,conditional_equal_date_change_pp,all_planned_pairs_computable,aggregation_scope
+derived_rotation,4,6,5,29.636460046407333,6.9680960337266828,-22.668364012680648,False,Equal date weights conditional on computable pairs. Failed planned tests remain in coverage denominator.
+lvdt1,4,6,5,30.017642943032655,8.8458951689422101,-21.171747774090449,False,Equal date weights conditional on computable pairs. Failed planned tests remain in coverage denominator.
+lvdt2,4,6,5,31.357870663992195,10.06345445458642,-21.294416209405771,False,Equal date weights conditional on computable pairs. Failed planned tests remain in coverage denominator.
+mudline_displacement,4,6,5,33.320541602839221,12.753892361046576,-20.566649241792646,False,Equal date weights conditional on computable pairs. Failed planned tests remain in coverage denominator.

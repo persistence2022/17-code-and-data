@@ -1,0 +1,36 @@
+{
+  "fits": [
+    {
+      "variant": "primary",
+      "exponent": 0.5,
+      "Gref_Pa": 55081227.2393985,
+      "loss": 0.0006266693975357033,
+      "grid_boundary": false,
+      "fit_test": "M4",
+      "fit_targets": 5,
+      "fit_channels": 2
+    },
+    {
+      "variant": "lower_exponent",
+      "exponent": 0.35,
+      "Gref_Pa": 54601641.42235884,
+      "loss": 0.0005488504400421243,
+      "grid_boundary": false,
+      "fit_test": "M4",
+      "fit_targets": 5,
+      "fit_channels": 2
+    },
+    {
+      "variant": "higher_exponent",
+      "exponent": 0.65,
+      "Gref_Pa": 55550652.3947497,
+      "loss": 0.0006739436183558359,
+      "grid_boundary": false,
+      "fit_test": "M4",
+      "fit_targets": 5,
+      "fit_channels": 2
+    }
+  ],
+  "calibration_input_scope": "M4 first five force targets and both raw LVDTs",
+  "matlab": "24.2.0.2712019 (R2024b)"
+}

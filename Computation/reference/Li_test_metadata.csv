@@ -1,0 +1,8 @@
+﻿test_id,D_m,d_m,L_m,h_m,L_D,h_D,E_Pa,EI_Nm2_reported,Dr_percent,rho_d_kg_m3,rho_sat_kg_m3,soil,installation,gravity_level,loading_rate_model_mm_s,pile_id,strongbox_id,geometry_group,S_D_reported,repeat_of,G0_measured,CPT_profile,metadata_note
+T1,5,4.5,25,50,5.0,10.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile2,Box1,D5_L25_h50,6,,unavailable,unavailable,T1 fibre failure. Derived profile file omits T1
+T2,5,4.5,35,50,7.0,10.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile1,Box1,D5_L35_h50,6,,unavailable,unavailable,
+T3,5,4.5,45,50,9.0,10.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile1,Box1,D5_L45_h50,12,,unavailable,unavailable,
+T4,5,4.5,15,50,3.0,10.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile2,Box1,D5_L15_h50,12,,unavailable,unavailable,
+T5,5,4.5,25,25,5.0,5.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile2,Box1,D5_L25_h25,19,,unavailable,unavailable,h from Figure3 and delta M/delta H. Body text swaps T5/T6
+T6,5,4.5,25,75,5.0,15.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile2,Box1,D5_L25_h75,19,,unavailable,unavailable,h from Figure3 and delta M/delta H. Body text swaps T5/T6
+T7,5,4.5,25,50,5.0,10.0,74000000000.0,780000000000.0,81,1677,2043,Fontainebleau NE34 saturated,"1g jacking at1mm/s, no plug",100,0.1,Pile2,Box2,D5_L25_h50,,T1,unavailable,unavailable,Same geometry repeat in next strongbox

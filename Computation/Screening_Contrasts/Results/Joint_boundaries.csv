@@ -1,0 +1,13 @@
+condition,endpoint,test_id,target_index,source,edge_scale,position,evaluated_scale,changed_labels,M0_FA,M1_FA,FA_reduction,M0_FR,M1_FR,FR_increase,condition_met
+unchanged_labels,lower,M7,6,M0,0.99800482300053783,below,0.99800482300053772,1,11,1,10,1,2,1,0
+unchanged_labels,lower,M7,6,M0,0.99800482300053783,equal,0.99800482300053783,1,11,1,10,1,2,1,0
+unchanged_labels,lower,M7,6,M0,0.99800482300053783,above,0.99800482300053794,0,12,1,11,1,2,1,1
+unchanged_labels,upper,M10,4,M1,1.0593495544056493,below,1.059349554405649,0,12,1,11,1,2,1,1
+unchanged_labels,upper,M10,4,M1,1.0593495544056493,equal,1.0593495544056493,0,12,1,11,1,2,1,1
+unchanged_labels,upper,M10,4,M1,1.0593495544056493,above,1.0593495544056495,1,12,1,11,1,1,0,0
+positive_FA_reduction,lower,M7,1,M0,0.13354279869032828,below,0.13354279869032826,56,0,0,0,0,1,1,0
+positive_FA_reduction,lower,M7,1,M0,0.13354279869032828,equal,0.13354279869032828,56,0,0,0,0,1,1,0
+positive_FA_reduction,lower,M7,1,M0,0.13354279869032828,above,0.13354279869032831,55,1,0,1,0,1,1,1
+positive_FA_reduction,upper,M3,9,M1,5.1858070902165601,below,5.1858070902165592,69,1,0,1,0,0,0,1
+positive_FA_reduction,upper,M3,9,M1,5.1858070902165601,equal,5.1858070902165601,69,1,0,1,0,0,0,1
+positive_FA_reduction,upper,M3,9,M1,5.1858070902165601,above,5.1858070902165609,70,1,1,0,0,0,0,0

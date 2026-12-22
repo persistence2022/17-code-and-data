@@ -1,0 +1,8 @@
+test,value,tolerance
+Equal channel diameters recover residual,0,9.9999999999999998e-13
+Equal channel diameters recover tangent,0,9.9999999999999998e-13
+Hybrid channel tangent directional finite difference,1.6174968704204631e-12,1.0000000000000001e-05
+Smooth output gradients,5.3323632087908247e-13,9.9999999999999995e-08
+Fixed beam geometry preserves EI,0,0
+Fixed beam geometry preserves GA,0,0
+Zero-update FRC1 leaves smooth outputs unchanged,1.5010090641525841e-09,9.9999999999999995e-08

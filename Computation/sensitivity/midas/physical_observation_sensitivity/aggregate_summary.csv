@@ -1,0 +1,17 @@
+configuration,nu,kappa,scope,level,group,model,planned,evaluable,observed_pass,observed_reject,false_accept,false_reject,abstain,changed_observed_targets,changed_error_targets,nearest_joint_boundary_distance,maximum_rotation_shift_rad
+nu_0.30_kappa_0.50,0.3,0.5,all_planned,all,all,M0,54,54,20,34,13,1,0,0,0,0.0396526494697966,0
+nu_0.30_kappa_0.50,0.3,0.5,all_planned,all,all,M1,54,45,20,34,1,2,9,0,0,0.0396526494697966,0
+nu_0.30_kappa_0.50,0.3,0.5,common_available,all,all,M0,45,45,18,27,12,1,0,0,0,0.0581013943720139,0
+nu_0.30_kappa_0.50,0.3,0.5,common_available,all,all,M1,45,45,18,27,1,2,0,0,0,0.0581013943720139,0
+nu_0.30_kappa_0.60,0.3,0.6,all_planned,all,all,M0,54,54,20,34,13,1,0,0,0,0.0423410581948687,0.00010823071344427
+nu_0.30_kappa_0.60,0.3,0.6,all_planned,all,all,M1,54,45,20,34,1,2,9,0,0,0.0423410581948687,0.00010823071344427
+nu_0.30_kappa_0.60,0.3,0.6,common_available,all,all,M0,45,45,18,27,12,1,0,0,0,0.0525892493995286,0.00010823071344427
+nu_0.30_kappa_0.60,0.3,0.6,common_available,all,all,M1,45,45,18,27,1,2,0,0,0,0.0525892493995286,0.00010823071344427
+nu_0.35_kappa_0.50,0.35,0.5,all_planned,all,all,M0,54,54,20,34,13,1,0,0,0,0.0390322474563185,2.49763184871354e-05
+nu_0.35_kappa_0.50,0.35,0.5,all_planned,all,all,M1,54,45,20,34,1,2,9,0,0,0.0390322474563185,2.49763184871354e-05
+nu_0.35_kappa_0.50,0.35,0.5,common_available,all,all,M0,45,45,18,27,12,1,0,0,0,0.0593734278272029,2.49763184871354e-05
+nu_0.35_kappa_0.50,0.35,0.5,common_available,all,all,M1,45,45,18,27,1,2,0,0,0,0.0593734278272029,2.49763184871354e-05
+nu_0.35_kappa_0.60,0.35,0.6,all_planned,all,all,M0,54,54,20,34,13,1,0,0,0,0.0418240565169701,8.74171147049879e-05
+nu_0.35_kappa_0.60,0.35,0.6,all_planned,all,all,M1,54,45,20,34,1,2,9,0,0,0.0418240565169701,8.74171147049879e-05
+nu_0.35_kappa_0.60,0.35,0.6,common_available,all,all,M0,45,45,18,27,12,1,0,0,0,0.0536492772788526,8.74171147049879e-05
+nu_0.35_kappa_0.60,0.35,0.6,common_available,all,all,M1,45,45,18,27,1,2,0,0,0,0.0536492772788526,8.74171147049879e-05

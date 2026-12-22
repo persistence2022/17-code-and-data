@@ -1,0 +1,9 @@
+{
+  "Gref_Pa": 18524772.550042406,
+  "objective": 0.003182810249717309,
+  "fit_test": "T7",
+  "measurement": "laser1 at z=-4m",
+  "parameter_count": 1,
+  "matlab_version": "24.2.0.2712019 (R2024b)",
+  "search_boundary": false
+}

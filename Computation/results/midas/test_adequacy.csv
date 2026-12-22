@@ -1,0 +1,13 @@
+test_id,role,max_two_channel_NRMSE_pct,successful_targets,planned_targets,observed_response_outside,predicted_response_outside,published_calibration_domain,two_channel_error_benchmark_met
+M1,geometry_evaluation,19.096874362156164,9,9,0,0,False,False
+M10,geometry_evaluation,8.2016468097925088,9,9,0,0,False,True
+M11,density_challenge,1.5631125981387293,9,9,2,2,False,True
+M12,saturation_challenge,32.414806277713247,9,9,3,0,False,False
+M2,geometry_evaluation,,0,9,0,0,False,False
+M3,geometry_evaluation,4.6677504750667644,9,9,1,0,False,True
+M4,calibration,6.5200103777058303,9,9,1,0,False,True
+M5,saturation_challenge,16.430638059770892,9,9,1,0,False,False
+M6,saturation_challenge,11.078103317136742,9,9,0,0,False,False
+M7,geometry_evaluation,14.066533118003745,9,9,2,0,False,False
+M8,development,4.5904087501494208,9,9,0,0,False,True
+M9,geometry_evaluation,7.8702736393008399,9,9,1,0,False,True
