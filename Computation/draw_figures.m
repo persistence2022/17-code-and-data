@@ -13,6 +13,9 @@ Figure_05(fileparts(base),dir5);
 dirS24=fullfile(destination,'figures','supplementary','rank_transition');
 if ~isfolder(dirS24),mkdir(dirS24);end
 Figure_S24(fileparts(base),dirS24);
+dirS25=fullfile(destination,'figures','supplementary','load_brackets');
+if ~isfolder(dirS25),mkdir(dirS25);end
+Figure_S25(fileparts(base),dirS25);
 plot_core(base);
 plot_mechanism_extensions(base);
 plot_external_evidence(base);

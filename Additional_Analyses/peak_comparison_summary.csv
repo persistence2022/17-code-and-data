@@ -1,0 +1,14 @@
+series,design,peak,outputs,gap_below_0p01pct,flips,joint_better_on_flips,other_flips,other_paths
+diameter,diameter_states,element,168,31,61,60,1,P1_plus_30
+diameter,diameter_states,gauss,168,32,61,60,1,P1_plus_30
+initial,factorial,element,32,0,16,16,0,
+initial,factorial,gauss,32,0,16,16,0,
+initial,mesh,element,36,2,15,15,0,
+initial,mesh,gauss,36,2,15,15,0,
+initial,primary,gauss,36,2,15,15,0,
+repeat,threshold_states,element,4,4,4,4,0,
+repeat,threshold_states,gauss,4,4,4,4,0,
+special,interpolated_states,element,2,2,0,0,0,
+special,interpolated_states,gauss,2,2,0,0,0,
+targeted,threshold_states,element,90,78,62,62,0,
+targeted,threshold_states,gauss,90,78,63,63,0,

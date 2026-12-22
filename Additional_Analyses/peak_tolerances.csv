@@ -1,0 +1,4 @@
+limit_pct,cases,frozen,first_A,first_B,joint,T1,FRC1,FRC2
+0.1,9,0,6,0,9,9,9,9
+0.25,9,2,9,9,9,9,9,9
+1.0,9,9,9,9,9,9,9,9

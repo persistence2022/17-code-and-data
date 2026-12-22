@@ -57,7 +57,8 @@ def main():
         for program in ('coupling_bounds.py', 'coupling_shift.py', 'peak_bounds.py',
                         'ranking.py', 'local_updates.py', 'series_comparison.py',
                         'gauge_sensitivity.py', 'interpolated.py', 'decision_policy.py',
-                        'paired_shifts.py', 'partial_response.py', 'screening_response.py'):
+                        'paired_shifts.py', 'partial_response.py', 'screening_response.py',
+                        'peak_choices.py', 'gauge_depth.py'):
             script(EXTRA / program)
     if action == 'figures':
         matlab('draw_figures')

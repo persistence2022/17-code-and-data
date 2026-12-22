@@ -3,10 +3,10 @@ from itertools import permutations
 import numpy as np
 import pandas as pd
 
-from peak_bounds import HERE, read
+from peak_bounds import DATA, HERE, read
 
 R = ('R00', 'R10', 'R01', 'R11')
-METHODS = ('psi_full', *R, 'four')
+METHODS = ('psi_full', *R, 'four', 'direct')
 HISTORY = ['design', 'path_id', 'load_fraction', 'elements', 'levels', 'tolerance']
 
 
@@ -21,9 +21,17 @@ def allocations(q, masks):
     return result / 24
 
 
-def paired_shifts(source, peak):
-    frame = read(HERE / (source + '.csv'))
-    q = frame[[f'{peak}_{i:02d}' for i in range(32)]].to_numpy()
+def paired_shifts(source, peak, archive):
+    if source == 'primary':
+        meta = archive.loc[archive.design == source, HISTORY[1:]]
+        frame = read(DATA / 'Coupling/sand_extension.csv').merge(
+            meta, on='path_id', validate='one_to_one')
+        prefix = 'M_mask'
+    else:
+        frame = read(HERE / (source + '.csv'))
+        prefix = peak + '_'
+    q = frame[[f'{prefix}{i:02d}' for i in range(32)]].to_numpy()
+    assert np.isfinite(q).all() and (q[:, 31] > 0).all()
     a = allocations(q, [1, 18, 4, 8])
     b = allocations(q, [17, 2, 4, 8])
     da, db = a[:, 0] - a[:, 1], b[:, 0] - b[:, 1]
@@ -53,6 +61,33 @@ def paired_shifts(source, peak):
     for j, method in enumerate(R):
         ids[method] = -delta[:, j] / da
     ids['four'] = -diagonal / da
+    base = np.array([0, 4, 8, 12])
+    U = q[:, base + 1] - q[:, base + 18]
+    G = q[:, base + 17] - q[:, base + 2]
+    weights = np.array([2, 1, 1, 2]) / 6
+    np.testing.assert_allclose(U @ weights, da, atol=1e-6, rtol=0)
+    np.testing.assert_allclose(G @ weights, db, atol=1e-6, rtol=0)
+    np.testing.assert_allclose(G - U, delta, atol=1e-6, rtol=0)
+    direct = (G[:, 0] + G[:, 3]) / 2
+    mixed_g = G[:, 3] - G[:, 1] - G[:, 2] + G[:, 0]
+    np.testing.assert_allclose(direct - db, mixed_g / 6, atol=1e-6, rtol=0)
+    np.testing.assert_allclose(da + diagonal - direct, da - (U[:, 0] + U[:, 3]) / 2,
+                               atol=1e-6, rtol=0)
+    ids['direct'] = 1 - direct / da
+    ids['dB_direct_Nm'] = direct
+    ids['mixed_G_Nm'] = mixed_g
+    for j, key in enumerate(('00', '10', '01', '11')):
+        ids['U' + key + '_Nm'] = U[:, j]
+        ids['G' + key + '_Nm'] = G[:, j]
+    ids['peak_Nm'] = q[:, 31]
+    ids['B_gap_pct_of_peak'] = 100 * abs(abs(b[:, 0]) - abs(b[:, 1])) / q[:, 31]
+    rows = np.arange(len(q))
+    for label, phi, masks in [('A', a, [1, 18, 4, 8]), ('B', b, [17, 2, 4, 8])]:
+        selected = np.array(masks)[abs(phi).argmax(axis=1)]
+        ids[f'first_{label}_mask'] = selected
+        ids[f'first_{label}_pct'] = 100 * abs(q[rows, selected] / q[:, 31] - 1)
+    ids['joint_pct'] = 100 * abs(q[:, 19] / q[:, 31] - 1)
+    ids['joint_better'] = (ids.joint_pct < ids.first_A_pct) & (ids.joint_pct < ids.first_B_pct)
     return ids
 
 
@@ -60,7 +95,7 @@ def strategies(series):
     archive = series['initial']
     for method in METHODS[1:]:
         radius = abs(archive[method] - archive.psi_full).max()
-        cost = 4 if method == 'four' else 2
+        cost = 2 if method in R else 4
         for name, frame in series.items():
             assert not frame.duplicated([*HISTORY, 'peak']).any()
             wrong = (frame[method] > 1) != frame.flip.astype(bool)
@@ -74,7 +109,7 @@ def strategies(series):
                        miss_n=wrong.sum(), median_abs_error=error.median(),
                        max_abs_error=error.max(), above_radius=(error > radius).sum(),
                        groups=count, triggered=selected, remaining_miss=(wrong & ~shared).sum(),
-                       extra=extra, total=16 * count + extra, full_total=24 * count)
+                       extra=extra, total=16 * count + extra, full_total=24 * count, flips=frame.flip.sum())
 
 
 def brackets(series):
@@ -94,9 +129,9 @@ def brackets(series):
                 low, high = x[i:i + 2]
                 value = low + (high - low) * (1 - y[i]) / (y[i + 1] - y[i])
             if key == 'psi_full':
-                direct = value
+                full_crossing = value
             yield dict(curve=curve, peak=peak, method=key, lower=low, upper=high,
-                       first_linear=value, abs_diff_from_full_linear=abs(value - direct),
+                       first_linear=value, abs_diff_from_full_linear=abs(value - full_crossing),
                        n_crossings=len(hits))
 
 
@@ -133,19 +168,36 @@ def contrasts(frame):
 
 
 def main():
+    archive = read(HERE / 'archive.csv')
     studies = ['threshold_states', 'diameter_states', 'interpolated_states']
-    raw = pd.concat([paired_shifts(study, peak) for study in studies
-                     for peak in ['gauss', 'element']], ignore_index=True)
-    assert len(raw) == 528
-    raw.to_csv(HERE / 'rank_detail.csv', index=False)
-    initial = read(HERE / 'archive.csv')
-    for name in R:
-        initial[name] = -initial[name + '_Nm'] / initial.d_A_Nm
-    initial['four'] = initial.psi_four
+
+    def combine(sources):
+        return pd.concat([paired_shifts(source, peak, archive) for source in sources
+                          for peak in (['gauss'] if source == 'primary' else ['gauss', 'element'])],
+                         ignore_index=True)
+
+    initial = combine(['primary', 'factorial', 'mesh'])
+    raw = combine(studies)
+    assert len(initial) == 172 and len(raw) == 528
+    check = initial.merge(archive, on=HISTORY + ['peak'], suffixes=('', '_archive'),
+                          validate='one_to_one')
+    assert len(check) == len(initial) == len(archive)
+    np.testing.assert_allclose(check.psi_full, check.psi_full_archive, atol=1e-10, rtol=0)
+    np.testing.assert_allclose(check.four, check.psi_four, atol=1e-10, rtol=0)
+    assert (check.flip == check.flip_archive).all()
+    raw.loc[:, :'four'].to_csv(HERE / 'rank_detail.csv', index=False)
     targeted = raw[(raw.design == 'threshold_states') & (raw.levels == 10)]
     diameter = raw[raw.design == 'diameter_states']
     special = raw[raw.design == 'interpolated_states']
-    groups = dict(initial=initial, targeted=targeted, diameter=diameter, special=special)
+    repeat = raw[(raw.design == 'threshold_states') & (raw.levels == 40)]
+    groups = dict(initial=initial, targeted=targeted, diameter=diameter, special=special,
+                  repeat=repeat)
+    comparison = pd.concat([frame.assign(series=key) for key, frame in groups.items()],
+                           ignore_index=True)
+    assert len(comparison) == 700
+    fields = ['series', *HISTORY, 'peak', 'flip', *METHODS, 'dA_Nm', 'dB_Nm', 'sB_error_Nm']
+    comparison[fields + list(comparison.loc[:, 'dB_direct_Nm':'joint_better'])].to_csv(
+        HERE / 'peak_comparison.csv', index=False)
     pd.DataFrame(strategies(groups)).to_csv(HERE / 'strategy.csv', index=False)
     pd.DataFrame(brackets(diameter)).to_csv(HERE / 'brackets.csv', index=False)
     contrasts(diameter).to_csv(HERE / 'paired_curves.csv', index=False)
