@@ -1,0 +1,9 @@
+design,elements,levels,peak,method,extra_states,outputs,flips,misclassified,false_negative,false_positive,max_abs_error,median_abs_error,max_margin_at_error
+diameter_states,40,40,element,singleton,1,168,61,5,1,4,0.360383578908152,0.0058449046171828445,0.09449879195706101
+diameter_states,40,40,element,two,2,168,61,3,1,2,0.03377911620881502,0.003993273400520414,0.002836339266702792
+diameter_states,40,40,element,four,4,168,61,0,0,0,0.0051593136464980205,7.093620954190527e-06,
+diameter_states,40,40,element,full,8,168,61,0,0,0,0.0,0.0,
+diameter_states,40,40,gauss,singleton,1,168,61,5,1,4,0.3013321643799156,0.006136347248118068,0.09492418993947527
+diameter_states,40,40,gauss,two,2,168,61,3,1,2,0.02852021295074536,0.003638777407040772,0.006166350713317725
+diameter_states,40,40,gauss,four,4,168,61,0,0,0,0.004535300526770092,7.86249067419309e-06,
+diameter_states,40,40,gauss,full,8,168,61,0,0,0,0.0,0.0,

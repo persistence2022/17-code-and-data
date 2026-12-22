@@ -2,9 +2,11 @@
 
 ## Running the calculations
 
-Keep the three directories together. `Computation` contains the model, prepared observations, numerical results and plotting programs. `Additional_Analyses` contains the separate sand design, the interaction and ranking analyses and the program for Fig. 5. `Data` contains the source workbooks. Run the commands below in `Computation` in a working copy. Calculations replace the corresponding output tables. The copies distributed with the article can be read directly.
+Keep the three directories together. `Computation` contains the model, prepared observations, numerical results and plotting programs. `Additional_Analyses` contains the sand designs, peak rankings, local updates, measurement sensitivity and the program for Fig. 5. `Data` contains the source workbooks. Run the commands below in `Computation` in a working copy. Calculations replace the corresponding output tables. The copies distributed with the article can be read directly.
 
 The numerical model uses MATLAB R2024b (24.2.0.2712019, Windows x64). The Python environment uses Python 3.12, NumPy 2.3.5, pandas 3.0.1 and openpyxl 3.1.5. Install the Python dependencies with `python -m pip install -r requirements.txt`. Make the MATLAB executable available on the system path or give the executable after `--matlab`. The optional linear program uses Optimization Toolbox 24.2. Windows supports the EMF export.
+
+To reproduce the additional analyses from the supplied tables using Python alone, run `python reproduce.py additional`. This command rebuilds the rankings, local errors, measurement sensitivity and decision counts. It also solves the single interpolated load at two resolutions. The [additional analyses guide](Additional_Analyses/README.md) gives the input tables, definitions and individual commands.
 
 For a small calculation with one clay geometry, two loads and two changes in diameter, enter the following command at the MATLAB prompt.
 
@@ -19,9 +21,9 @@ python reproduce.py summaries
 python reproduce.py figures
 ```
 
-`Figure_Register.csv` links each quantitative figure to its program and output files. `draw_figures.m` writes the graphs under `Figures/figures` and panel data under `Figures/data`. Fig. 5 reads the two sand tables and the matched case table directly. To draw only this figure in MATLAB, use `addpath('../Additional_Analyses')` and `Figure_05(fileparts(pwd),pwd)`. The force arrows in Fig. 12 use the signed profiles for S1_G3_H3_D4 in `results/signed_reactions`.
+`Figure_Register.csv` links each quantitative figure to its program and output files. `draw_figures.m` writes the graphs under `Figures/figures` and panel data under `Figures/data`. Fig. 5 reads four tables directly. The `direct_inputs` field in the register lists their paths from `Computation`, separated by vertical bars. Panels (a) to (d) use `Coupling/cases.csv`, `Coupling/sand_extension.csv` and `../Additional_Analyses/factorial.csv`. Panels (e) and (f) use `../Additional_Analyses/threshold.csv`. To draw only this figure in MATLAB, use `addpath('../Additional_Analyses')` and `Figure_05(fileparts(pwd),pwd)`. The force arrows in Fig. 12 use the signed profiles for S1_G3_H3_D4 in `results/signed_reactions`.
 
-For a fresh calculation of the numerical and experimental comparisons, run `python reproduce.py full`. The program runs the following stages in order. Each stage can also be called with `python reproduce.py STAGE`, replacing `STAGE` with a name from the table. After rerunning a single stage, rerun any dependent calculations and then `summaries`. Plotting is separate.
+For a fresh calculation of the numerical and experimental comparisons, run `python reproduce.py full`. The full run follows the order in the table, with the additional analyses performed once after all state tables are available. Each stage can also be called with `python reproduce.py STAGE`, replacing `STAGE` with a name from the table. After rerunning a single stage, rerun any dependent calculations and then `summaries`. Plotting is separate.
 
 | Stage | Calculation | Principal outputs relative to Computation |
 | --- | --- | --- |
@@ -31,7 +33,10 @@ For a fresh calculation of the numerical and experimental comparisons, run `pyth
 | `screening` | Solve the 192 candidates, repeat the reference calculations on finer meshes and rank the candidates | `h3/results` |
 | `mesh` | Solve the four-channel factorial with 40, 80 and 160 elements and vary load resolution for the near tie | `Order_Sensitivity/Results` |
 | `summaries` | Calculate prediction errors, order effects, reaction shares, capacity bounds, sensor errors and decisions | `Order_Sensitivity`, `Reaction_Shares`, `Screening_Contrasts`, `Observation_Error_Decomposition`, `Coupling`, `h3/results` and the corresponding model directories |
-| `extension` | Solve the additional 32 sand cases and the 80-element calculation for the 36 original sand paths | `../Additional_Analyses/factorial.csv` and `../Additional_Analyses/mesh.csv` |
+| `extension` | Solve the 32 sand paths, 36 mesh checks, 94 load and resolution combinations and 168 diameter cases | `factorial.csv`, `mesh.csv`, `threshold_states.csv` and `diameter_states.csv` under `../Additional_Analyses` |
+| `additional` | Evaluate the rankings, local updates, gauge sensitivity, interpolated load and four-state decision rule | `archive.csv`, `threshold.csv`, `diameter_ranking.csv`, `local_updates.csv`, `gauge_sensitivity.csv`, `interpolated.csv` and `decision_policy.csv` under `../Additional_Analyses` |
+
+Both `summaries` and `extension` finish with the `additional` stage. A standalone `extension` uses the supplied primary and measurement tables. The option `--workers 2` gives the default number of processes for the threshold and diameter sweeps in `extension` and `full`. Values from 1 to 4 are available.
 
 The full calculation contains thousands of nonlinear load histories. Wall-clock times in cost tables depend on the processor, MATLAB session and system load. The model stage writes displacement and rotation states to `results/core/formal/solutions` for profile recovery. The summaries and graphs use the resulting tables. To obtain the optional linear programming extrema after the summaries, enter `addpath('h3/code')` and then `capacity_limits` in MATLAB. These extrema are in `h3/results/formal/capacity_limits.csv`.
 
@@ -51,7 +56,7 @@ The independent NumPy solver `Coupling/sand_extension.py` uses a fifth bit of we
 
 `../Additional_Analyses/sand_design.py` can also be run directly with `python ../Additional_Analyses/sand_design.py`. Its additional design uses a nominal diameter of 7.5 m, relative density 0.70, two embedment ratios, two load-height ratios, two wall ratios, two load fractions and two diameter changes. These 32 paths use 40 elements, 40 load levels and a relative tolerance of 10⁻⁸. The original sand paths are evaluated with 80 elements, ten load levels and a relative tolerance of 10⁻⁷. The `head`, `gauss` and `element` columns distinguish head displacement and the two peak definitions.
 
-Both `summaries` and `extension` recalculate the contributions and stability radii in [Additional analyses](Additional_Analyses/README.md). The tables in that directory give the case-level values for Eqs. (8) and (9) and Table 4(c,d). The additional design and the 80-element calculations use the relative Euclidean residual norm.
+Both `summaries` and `extension` recalculate the contributions and stability radii in [Additional analyses](Additional_Analyses/README.md). The tables cover the interaction terms, stability radii and local update errors. The 15-point sweeps use the same two sand geometries at 40, 80 and 160 elements. The separate 8.5 m design uses two geometries, two densities, two diameter changes and 21 loads. The four-state decision rule uses the maximum absolute ratio error on the 172 archived outputs as an empirical threshold. The decision counts replay stored solutions. The additional design and the 80-element calculations use the relative Euclidean residual norm.
 
 ## Observations and screening
 
@@ -60,6 +65,8 @@ The four unchanged Li, Blanc and Thorel workbooks in `../Data/Li/Source_workbook
 The twelve unchanged CSV histories in `reference/midas_source` are from Wang et al., [MIDAS centrifuge dataset](https://doi.org/10.4121/fa710994-f591-453a-b9c8-2759d6cd2f21.v3), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source and combined histories retain model-scale units. The target tables convert lengths, forces and moments by powers one, two and three of the centrifuge level, respectively, with kN converted to N. MIDAS source row indices are zero-based. In both datasets the nine targets on a loading history are dependent observations.
 
 The MIDAS calibration uses the first five targets of M4 and both LVDTs. The scale is refitted separately for stress exponents of 0.35, 0.50 and 0.65. Model M0 uses the M4 reaction diameter and M1 uses the test diameter. `orient_moments.py` obtains the scalar moment orientation from the above-ground static moment. In `Coupling/gauge_peaks.csv`, peak depth is positive below the mudline. The measured and predicted peaks are maxima over the same finite set of embedded gauges. `gauge_summary.csv` gives the full-profile and gauge-maximum normalized root mean square errors in percent, followed by the signed error at the ninth target. The `exponent` tables summarize sensor errors and decisions, including equal weighting of dates after averaging within a date.
+
+`../Additional_Analyses/gauge_sensitivity.csv` gives the positive observation scale at equal frozen and updated errors for each embedded profile and gauge peak. Predictions stay fixed while all observations for a test are scaled together. The reciprocal absolute above-ground slope is a separate sensitivity scenario.
 
 Joint screening compares the larger of |v|/0.2 m and |θ|/0.5° with one. Equality counts as rejection. The MIDAS observed section angle is the shear term H/GA minus the recorded angle converted from degrees. The tables retain abstentions in the planned set. Comparisons of error rates use common evaluable targets. Each numerical geometry group contains 48 candidates. The two deterministic policies use correction size relative to the margin and the margin alone. The random policies use seeds 1202 through 1221. The timing columns measure computational cost for these policies.
 
